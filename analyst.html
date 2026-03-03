@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Analyst Dashboard - LoanVault</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <i class="fas fa-vault"></i>
+            <span>LoanVault Analyst</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-page="dashboard">
+                <i class="fas fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-page="portfolio-analysis">
+                <i class="fas fa-briefcase"></i>
+                <span>Portfolio Analysis</span>
+            </a>
+            <a href="#" class="nav-item" data-page="risk-assessment">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span>Risk Assessment</span>
+            </a>
+            <a href="#" class="nav-item" data-page="borrower-analysis">
+                <i class="fas fa-users"></i>
+                <span>Borrower Analysis</span>
+            </a>
+            <a href="#" class="nav-item" data-page="loan-performance">
+                <i class="fas fa-file-contract"></i>
+                <span>Loan Performance</span>
+            </a>
+            <a href="#" class="nav-item" data-page="financial-reports">
+                <i class="fas fa-file-pdf"></i>
+                <span>Financial Reports</span>
+            </a>
+            <a href="#" class="nav-item" data-page="market-trends">
+                <i class="fas fa-chart-bar"></i>
+                <span>Market Trends</span>
+            </a>
+            <a href="#" class="nav-item" data-page="settings">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <button id="logoutBtn" class="btn btn-logout">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-left">
+                <h2 id="pageTitle">Dashboard</h2>
+            </div>
+            <div class="header-right">
+                <div class="user-info">
+                    <span id="userName">Financial Analyst</span>
+                    <img src="https://via.placeholder.com/40" alt="User">
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Content -->
+        <div class="content-area">
+
+            <!-- Dashboard Page -->
+            <div class="page-content" id="dashboardPage" style="display: block;">
+                <div class="date-range-selector">
+                    <input type="date" id="startDate">
+                    <input type="date" id="endDate">
+                    <button class="btn btn-small btn-primary" id="applyDateRangeBtn">Apply</button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h4>Total Portfolio Value</h4>
+                            <p id="portfolioValue">$0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-file-contract"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h4>Total Active Loans</h4>
+                            <p id="totalActiveLoans">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h4>Avg Interest Rate</h4>
+                            <p id="avgInterestRate">0%</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-percent"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h4>Default Rate</h4>
+                            <p id="defaultRate">0%</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-container">
+                    <div class="chart-card">
+                        <h3>Portfolio Distribution</h3>
+                        <canvas id="portfolioChartCanvas"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Loan Status Breakdown</h3>
+                        <canvas id="statusChartCanvas"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Monthly Loan Issuance</h3>
+                        <canvas id="issuanceChartCanvas"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Interest Income Trend</h3>
+                        <canvas id="incomeChartCanvas"></canvas>
+                    </div>
+                </div>
+
+                <div class="key-metrics">
+                    <h3>Key Performance Indicators</h3>
+                    <div class="metrics-grid">
+                        <div class="metric-item">
+                            <span>Portfolio Growth</span>
+                            <strong id="portfolioGrowth">+12.5%</strong>
+                        </div>
+                        <div class="metric-item">
+                            <span>Loan-to-Value Ratio</span>
+                            <strong id="ltvRatio">82%</strong>
+                        </div>
+                        <div class="metric-item">
+                            <span>Payment Collection Rate</span>
+                            <strong id="collectionRate">94%</strong>
+                        </div>
+                        <div class="metric-item">
+                            <span>Risk-Adjusted Return</span>
+                            <strong id="rarr">8.3%</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Portfolio Analysis Page -->
+            <div class="page-content" id="portfolioAnalysisPage" style="display: none;">
+                <div class="page-header">
+                    <h3>Portfolio Analysis</h3>
+                </div>
+
+                <div class="analysis-section">
+                    <h4>Portfolio Composition</h4>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Loan Type</th>
+                                <th>Count</th>
+                                <th>Total Amount</th>
+                                <th>% of Portfolio</th>
+                                <th>Avg Interest Rate</th>
+                                <th>Default Rate</th>
+                            </tr>
+                        </thead>
+                        <tbody id="portfolioTableBody">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="analysis-section">
+                    <h4>Portfolio Metrics</h4>
+                    <div class="metrics-container">
+                        <div class="metric-card">
+                            <p>Weighted Average Maturity</p>
+                            <strong id="wavMaturity">24 months</strong>
+                        </div>
+                        <div class="metric-card">
+                            <p>Weighted Average Coupon</p>
+                            <strong id="wavCoupon">7.8%</strong>
+                        </div>
+                        <div class="metric-card">
+                            <p>Duration</p>
+                            <strong id="duration">18.5 years</strong>
+                        </div>
+                        <div class="metric-card">
+                            <p>Credit Quality</p>
+                            <strong id="creditQuality">BB</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Risk Assessment Page -->
+            <div class="page-content" id="riskAssessmentPage" style="display: none;">
+                <div class="page-header">
+                    <h3>Risk Assessment</h3>
+                </div>
+
+                <div class="risk-overview">
+                    <div class="risk-card high-risk">
+                        <h4>High Risk Loans</h4>
+                        <p id="highRiskCount">0</p>
+                        <span class="risk-percentage" id="highRiskPercent">0%</span>
+                    </div>
+                    <div class="risk-card medium-risk">
+                        <h4>Medium Risk Loans</h4>
+                        <p id="mediumRiskCount">0</p>
+                        <span class="risk-percentage" id="mediumRiskPercent">0%</span>
+                    </div>
+                    <div class="risk-card low-risk">
+                        <h4>Low Risk Loans</h4>
+                        <p id="lowRiskCount">0</p>
+                        <span class="risk-percentage" id="lowRiskPercent">0%</span>
+                    </div>
+                </div>
+
+                <div class="risk-analysis">
+                    <h4>Risk Factors Analysis</h4>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Loan ID</th>
+                                <th>Borrower Credit</th>
+                                <th>DTI Ratio</th>
+                                <th>Loan-to-Income</th>
+                                <th>Risk Score</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="riskTableBody">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="risk-recommendations">
+                    <h4>Risk Mitigation Recommendations</h4>
+                    <ul id="riskRecommendations">
+                        <!-- Populated by JavaScript -->
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Borrower Analysis Page -->
+            <div class="page-content" id="borrowerAnalysisPage" style="display: none;">
+                <div class="page-header">
+                    <h3>Borrower Analysis</h3>
+                </div>
+
+                <div class="borrower-stats">
+                    <div class="stat-card">
+                        <h4>Total Borrowers</h4>
+                        <p id="totalBorrowers">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Avg Credit Score</h4>
+                        <p id="avgCreditScore">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Repeat Borrowers</h4>
+                        <p id="repeatBorrowers">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Default Rate</h4>
+                        <p id="borrowerDefaultRate">0%</p>
+                    </div>
+                </div>
+
+                <h4>Borrower Segmentation</h4>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Segment</th>
+                            <th>Count</th>
+                            <th>Avg Loan Amount</th>
+                            <th>Default Rate</th>
+                            <th>Retention Rate</th>
+                        </tr>
+                    </thead>
+                    <tbody id="segmentTableBody">
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Loan Performance Page -->
+            <div class="page-content" id="loanPerformancePage" style="display: none;">
+                <div class="page-header">
+                    <h3>Loan Performance Tracking</h3>
+                </div>
+
+                <div class="performance-metrics">
+                    <div class="metric-card">
+                        <p>Performing Loans</p>
+                        <strong id="performingLoans">0</strong>
+                    </div>
+                    <div class="metric-card">
+                        <p>30+ Days Late</p>
+                        <strong id="daysLate30">0</strong>
+                    </div>
+                    <div class="metric-card">
+                        <p>60+ Days Late</p>
+                        <strong id="daysLate60">0</strong>
+                    </div>
+                    <div class="metric-card">
+                        <p>Defaulted Loans</p>
+                        <strong id="defaultedLoans">0</strong>
+                    </div>
+                </div>
+
+                <h4>Loan Performance Details</h4>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Loan ID</th>
+                            <th>Borrower</th>
+                            <th>Original Amount</th>
+                            <th>Remaining Balance</th>
+                            <th>Payment Status</th>
+                            <th>Delinquency Days</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="performanceTableBody">
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Financial Reports Page -->
+            <div class="page-content" id="financialReportsPage" style="display: none;">
+                <div class="page-header">
+                    <h3>Financial Reports</h3>
+                </div>
+
+                <div class="report-list">
+                    <div class="report-item">
+                        <div class="report-info">
+                            <h4>Monthly Financial Summary</h4>
+                            <p>Comprehensive financial overview for the selected period</p>
+                        </div>
+                        <button class="btn btn-small btn-secondary">Generate</button>
+                    </div>
+
+                    <div class="report-item">
+                        <div class="report-info">
+                            <h4>Portfolio Risk Report</h4>
+                            <p>Detailed risk assessment and mitigation strategies</p>
+                        </div>
+                        <button class="btn btn-small btn-secondary">Generate</button>
+                    </div>
+
+                    <div class="report-item">
+                        <div class="report-info">
+                            <h4>Borrower Credit Analysis</h4>
+                            <p>Segment analysis by credit quality and default rates</p>
+                        </div>
+                        <button class="btn btn-small btn-secondary">Generate</button>
+                    </div>
+
+                    <div class="report-item">
+                        <div class="report-info">
+                            <h4>Cash Flow Projection</h4>
+                            <p>Expected cash flows based on current portfolio</p>
+                        </div>
+                        <button class="btn btn-small btn-secondary">Generate</button>
+                    </div>
+
+                    <div class="report-item">
+                        <div class="report-info">
+                            <h4>Regulatory Compliance Report</h4>
+                            <p>Compliance with regulatory requirements and standards</p>
+                        </div>
+                        <button class="btn btn-small btn-secondary">Generate</button>
+                    </div>
+                </div>
+
+                <div class="recent-reports">
+                    <h4>Recently Generated Reports</h4>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Report Name</th>
+                                <th>Generated Date</th>
+                                <th>Period</th>
+                                <th>Size</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentReportsBody">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Market Trends Page -->
+            <div class="page-content" id="marketTrendsPage" style="display: none;">
+                <div class="page-header">
+                    <h3>Market Trends & Analysis</h3>
+                </div>
+
+                <div class="trends-container">
+                    <div class="trend-card">
+                        <h4>Interest Rate Trends</h4>
+                        <canvas id="trendChartCanvas"></canvas>
+                    </div>
+
+                    <div class="trend-analysis">
+                        <h4>Market Analysis</h4>
+                        <div class="analysis-item">
+                            <h5>Global Economic Indicators</h5>
+                            <ul>
+                                <li>Federal Funds Rate: 4.75%</li>
+                                <li>Prime Rate: 7.75%</li>
+                                <li>Economic Growth: 2.5% YoY</li>
+                                <li>Inflation Rate: 3.8%</li>
+                            </ul>
+                        </div>
+
+                        <div class="analysis-item">
+                            <h5>Lending Market Insights</h5>
+                            <ul>
+                                <li>Average Personal Loan Rate: 8.2%</li>
+                                <li>Market Growth: +15% YoY</li>
+                                <li>Default Rate Industry Avg: 2.5%</li>
+                                <li>Borrower Demand: High</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Page -->
+            <div class="page-content" id="settingsPage" style="display: none;">
+                <div class="settings-container">
+                    <h3>Analyst Settings</h3>
+                    
+                    <div class="settings-section">
+                        <h4>Report Preferences</h4>
+                        <div class="setting-item">
+                            <label>Default Report Format</label>
+                            <select>
+                                <option value="pdf">PDF</option>
+                                <option value="excel">Excel</option>
+                                <option value="csv">CSV</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label>Report Distribution</label>
+                            <input type="email" placeholder="Enter email for report distribution">
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h4>Analysis Settings</h4>
+                        <div class="toggle-item">
+                            <label>Include Risk Recommendations</label>
+                            <input type="checkbox" checked>
+                        </div>
+                        <div class="toggle-item">
+                            <label>Automated Risk Alerts</label>
+                            <input type="checkbox" checked>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary">Save Settings</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/database.js"></script>
+    <script src="js/analyst.js"></script>
+</body>
+</html>

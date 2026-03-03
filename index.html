@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoanVault - Professional Loan Management System</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #f8f9fa;
+            color: #333;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #e8f0f7 0%, #f0e8f7 100%);
+            padding: 20px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: 700;
+            color: #6366b8;
+            text-decoration: none;
+        }
+
+        .logo i {
+            font-size: 28px;
+            color: #8b9bdc;
+        }
+
+        .logo-text span {
+            background: linear-gradient(135deg, #6366b8, #8b9bdc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-tagline {
+            color: #9ca3af;
+            font-size: 12px;
+            margin-top: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #6b7280;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #6366b8;
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            min-height: calc(100vh - 80px);
+            position: relative;
+            background: linear-gradient(135deg, rgba(99, 102, 184, 0.08) 0%, rgba(139, 155, 220, 0.06) 25%, rgba(160, 174, 232, 0.08) 50%, rgba(139, 155, 220, 0.06) 75%, rgba(99, 102, 184, 0.08) 100%);
+            overflow-x: hidden;
+        }
+
+        .main-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(139, 155, 220, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(99, 102, 184, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(160, 174, 232, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+            animation: backgroundShift 15s ease-in-out infinite;
+        }
+
+        @keyframes backgroundShift {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        /* Left Section - Features */
+        .features-section {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            animation: fadeInLeft 0.9s ease-out 0.2s both;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-60px);
+                filter: blur(5px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+                filter: blur(0);
+            }
+        }
+
+        .feature-header h1 {
+            font-size: 36px;
+            color: #1f2937;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #6366b8, #8b9bdc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: slideInDown 0.8s ease-out both;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-40px);
+                filter: blur(5px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0);
+            }
+        }
+
+        .feature-header p {
+            font-size: 16px;
+            color: #6b7280;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .features-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            animation: slideInUp 0.7s ease-out both;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-item:nth-child(1) {
+            animation-delay: 0.3s;
+        }
+        .feature-item:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+        .feature-item:nth-child(3) {
+            animation-delay: 0.7s;
+        }
+        .feature-item:nth-child(4) {
+            animation-delay: 0.9s;
+        }
+
+        .feature-item.scroll-zoom {
+            animation: zoomIn 0.6s ease-out both;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+                filter: blur(5px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0);
+            }
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.85) translateY(20px);
+                filter: blur(3px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+                filter: blur(0);
+            }
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #e0e7f7 0%, #f0e7f7 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 24px;
+            color: #8b9bdc;
+            animation: iconFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .feature-item.growth .feature-icon {
+            background: linear-gradient(135deg, #e7f0e8 0%, #e7f0f0 100%);
+            color: #5ab67a;
+        }
+
+        .feature-item.security .feature-icon {
+            background: linear-gradient(135deg, #f7e7e0 0%, #f7e7f0 100%);
+            color: #d97f6b;
+        }
+
+        .feature-item.analytics .feature-icon {
+            background: linear-gradient(135deg, #f7f0e0 0%, #f7ebe7 100%);
+            color: #d9a15b;
+        }
+
+        .feature-content h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 4px;
+        }
+
+        .feature-content p {
+            font-size: 14px;
+            color: #9ca3af;
+            line-height: 1.5;
+        }
+
+        /* Right Section - Auth Forms */
+        .auth-section {
+            display: flex;
+            justify-content: center;
+            animation: fadeInRight 0.9s ease-out 0.4s both;
+            position: relative;
+            z-index: 1;
+        }
+
+        .auth-section.scroll-visible {
+            animation: fadeInRight 0.8s ease forwards;
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(60px);
+                filter: blur(5px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+                filter: blur(0);
+            }
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 380px;
+        }
+
+        .auth-tabs {
+            display: flex;
+            gap: 0;
+            margin-bottom: 30px;
+            background: #f0f0f0;
+            padding: 4px;
+            border-radius: 12px;
+            animation: slideUp 0.6s ease-out 0.5s both;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            color: #9ca3af;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .auth-tab.active {
+            background: white;
+            color: #6366b8;
+            box-shadow: 0 2px 8px rgba(99, 102, 184, 0.1);
+        }
+
+        .auth-form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            animation: scaleIn 0.7s ease-out 0.6s both;
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+                filter: blur(5px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+                filter: blur(0);
+            }
+        }
+
+        .form-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 8px;
+        }
+
+        .form-subtitle {
+            font-size: 13px;
+            color: #9ca3af;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+            display: none;
+        }
+
+        .form-group.active {
+            display: block;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #4b5563;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 11px 14px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 13px;
+            background: #f9fafb;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #8b9bdc;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(139, 155, 220, 0.1);
+        }
+
+        .form-group input::placeholder {
+            color: #d1d5db;
+        }
+
+        /* Role Grid */
+        .role-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 18px 0 16px 0;
+            padding: 12px;
+            background: linear-gradient(135deg, rgba(227, 231, 245, 0.5) 0%, rgba(240, 232, 247, 0.5) 100%);
+            border-radius: 12px;
+            border: 1px solid rgba(139, 155, 220, 0.2);
+        }
+
+        .role-option {
+            position: relative;
+        }
+
+        .role-option input[type="radio"] {
+            display: none;
+        }
+
+        .role-option label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            padding: 12px;
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 12px;
+            text-transform: capitalize;
+            letter-spacing: 0;
+            font-weight: 500;
+            color: #6b7280;
+            margin: 0;
+        }
+
+        .role-option label i {
+            font-size: 18px;
+            color: #9ca3af;
+            transition: all 0.3s ease;
+        }
+
+        .role-option input[type="radio"]:checked + label {
+            background: linear-gradient(135deg, #e3e7f5 0%, #f0e7f7 100%);
+            border-color: #8b9bdc;
+            color: #6366b8;
+            font-weight: 600;
+        }
+
+        .role-option input[type="radio"]:checked + label i {
+            color: #8b9bdc;
+            transform: scale(1.1);
+        }
+
+        .role-option label:hover {
+            border-color: #d1d5db;
+            background: #f9fafb;
+        }
+
+        /* Buttons */
+        .btn-container {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .btn-auth {
+            flex: 1;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: none;
+        }
+
+        .btn-auth.active {
+            display: block;
+        }
+
+        .btn-login, .btn-signup {
+            background: linear-gradient(135deg, #8b9bdc 0%, #a6b4e8 100%);
+            color: white;
+            width: 100%;
+            box-shadow: 0 4px 12px rgba(139, 155, 220, 0.3);
+        }
+
+        .btn-login:hover, .btn-signup:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 155, 220, 0.4);
+        }
+
+        .btn-login:active, .btn-signup:active {
+            transform: translateY(0);
+        }
+
+        /* Messages */
+        .error-msg {
+            color: #dc2626;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+            animation: shake 0.3s;
+        }
+
+        .error-msg.show {
+            display: block;
+        }
+
+        .success-msg {
+            background: linear-gradient(135deg, rgba(74, 222, 128, 0.1) 0%, rgba(34, 197, 94, 0.1) 100%);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            color: #16a34a;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 16px;
+            font-size: 13px;
+            display: none;
+            animation: slideInUp 0.4s ease;
+            text-align: center;
+        }
+
+        .success-msg.show {
+            display: block;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .toggle-text {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 13px;
+            color: #9ca3af;
+        }
+
+        .toggle-link {
+            color: #8b9bdc;
+            cursor: pointer;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .toggle-link:hover {
+            color: #6366b8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 30px 20px;
+            }
+
+            .feature-header h1 {
+                font-size: 28px;
+            }
+
+            .role-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .auth-container {
+                max-width: 100%;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-container {
+                padding: 20px 15px;
+                gap: 30px;
+            }
+
+            .feature-header h1 {
+                font-size: 24px;
+            }
+
+            .feature-header p {
+                font-size: 14px;
+            }
+
+            .auth-form-container {
+                padding: 20px;
+            }
+
+            .form-title {
+                font-size: 18px;
+            }
+
+            .role-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <a href="#" class="logo">
+                <i class="fas fa-landmark"></i>
+                <div>
+                    <div class="logo-text"><span>LoanVault</span></div>
+                    <div class="header-tagline">Professional Loan Management</div>
+                </div>
+            </a>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Left: Features Section -->
+        <div class="features-section">
+            <div class="feature-header">
+                <h1>Manage Your Loans<br>with Confidence</h1>
+                <p>LoanVault is a comprehensive loan management platform designed for lenders, borrowers, and financial analysts. Streamline your lending operations with smart tools and real-time insights.</p>
+            </div>
+
+            <div class="features-list">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Real-time Analytics</h3>
+                        <p>Track loan performance with advanced analytics and detailed reporting dashboards.</p>
+                    </div>
+                </div>
+
+                <div class="feature-item growth">
+                    <div class="feature-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Growth Tools</h3>
+                        <p>Scale your lending business with automated workflows and portfolio management.</p>
+                    </div>
+                </div>
+
+                <div class="feature-item security">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Secure &amp; Compliant</h3>
+                        <p>Bank-level security with data encryption and compliance with financial regulations.</p>
+                    </div>
+                </div>
+
+                <div class="feature-item analytics">
+                    <div class="feature-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Smart Calculations</h3>
+                        <p>Automatic interest calculations, payment scheduling, and financial forecasting.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Auth Section -->
+        <div class="auth-section">
+            <div class="auth-container">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-tab="login" onclick="switchTab('login')">
+                        <i class="fas fa-sign-in-alt" style="margin-right: 6px;"></i>Login
+                    </button>
+                    <button class="auth-tab" data-tab="signup" onclick="switchTab('signup')">
+                        <i class="fas fa-user-plus" style="margin-right: 6px;"></i>Sign Up
+                    </button>
+                </div>
+
+                <div class="auth-form-container">
+                    <!-- Login Form -->
+                    <form id="loginForm" class="auth-form active">
+                        <div class="form-title">Welcome Back</div>
+                        <div class="form-subtitle">Sign in to your account</div>
+
+                        <div class="success-msg" id="loginSuccess">
+                            <i class="fas fa-check-circle"></i> Login successful! Redirecting...
+                        </div>
+
+                        <div class="form-group active">
+                            <label for="loginEmail">Email Address</label>
+                            <input type="email" id="loginEmail" name="email" required placeholder="your@email.com">
+                            <span class="error-msg" id="emailError">Please enter a valid email</span>
+                        </div>
+
+                        <div class="form-group active">
+                            <label for="loginPassword">Password</label>
+                            <input type="password" id="loginPassword" name="password" required placeholder="••••••••">
+                            <span class="error-msg" id="passwordError">Password is required</span>
+                        </div>
+
+                        <div class="form-group active">
+                            <label for="loginRole">Select Role</label>
+                            <select id="loginRole" name="role" required>
+                                <option value="">-- Select Your Role --</option>
+                                <option value="admin">Admin</option>
+                                <option value="lender">Lender</option>
+                                <option value="borrower">Borrower</option>
+                                <option value="analyst">Financial Analyst</option>
+                            </select>
+                            <span class="error-msg" id="roleError">Please select a role</span>
+                        </div>
+
+                        <button type="submit" class="btn-auth btn-login active">
+                            <i class="fas fa-sign-in-alt"></i> Login
+                        </button>
+                    </form>
+
+                    <!-- Signup Form -->
+                    <form id="signupForm" class="auth-form">
+                        <div class="form-title">Create Account</div>
+                        <div class="form-subtitle">Join our financial community</div>
+
+                        <div class="success-msg" id="signupSuccess">
+                            <i class="fas fa-check-circle"></i> Account created! Logging in...
+                        </div>
+
+                        <div class="form-group active">
+                            <label for="signupName">Full Name</label>
+                            <input type="text" id="signupName" name="name" required placeholder="John Doe">
+                            <span class="error-msg" id="nameError">Name is required</span>
+                        </div>
+
+                        <div class="form-group active">
+                            <label for="signupEmail">Email Address</label>
+                            <input type="email" id="signupEmail" name="email" required placeholder="your@email.com">
+                            <span class="error-msg" id="signupEmailError">Valid email is required</span>
+                        </div>
+
+                        <div class="form-group active">
+                            <label for="signupPassword">Password</label>
+                            <input type="password" id="signupPassword" name="password" required placeholder="••••••••">
+                            <span class="error-msg" id="signupPasswordError">Password must be 6+ characters</span>
+                        </div>
+
+                        <div class="form-group active">
+                            <label>Select Your Role</label>
+                            <div class="role-grid">
+                                <div class="role-option">
+                                    <input type="radio" id="role-lender" name="role" value="lender" required>
+                                    <label for="role-lender">
+                                        <i class="fas fa-handshake"></i>
+                                        <span>Lender</span>
+                                    </label>
+                                </div>
+                                <div class="role-option">
+                                    <input type="radio" id="role-borrower" name="role" value="borrower" required>
+                                    <label for="role-borrower">
+                                        <i class="fas fa-user"></i>
+                                        <span>Borrower</span>
+                                    </label>
+                                </div>
+                                <div class="role-option">
+                                    <input type="radio" id="role-analyst" name="role" value="analyst" required>
+                                    <label for="role-analyst">
+                                        <i class="fas fa-chart-pie"></i>
+                                        <span>Analyst</span>
+                                    </label>
+                                </div>
+                                <div class="role-option">
+                                    <input type="radio" id="role-admin" name="role" value="admin" required>
+                                    <label for="role-admin">
+                                        <i class="fas fa-crown"></i>
+                                        <span>Admin</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <span class="error-msg" id="signupRoleError">Please select a role</span>
+                        </div>
+
+                        <button type="submit" class="btn-auth btn-signup">
+                            <i class="fas fa-user-plus"></i> Create Account
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+        // Scroll-triggered Zoom Animation
+        const scrollObserverOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const scrollObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Trigger zoom animation on scroll
+                    if (entry.target.classList.contains('feature-item')) {
+                        entry.target.classList.add('scroll-zoom');
+                    }
+                    if (entry.target.classList.contains('feature-header')) {
+                        entry.target.style.animation = 'slideInDown 0.8s ease-out';
+                    }
+                }
+            });
+        }, scrollObserverOptions);
+
+        // Observe all feature items and header for scroll animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const featureItems = document.querySelectorAll('.feature-item');
+            const featureHeader = document.querySelector('.feature-header');
+            
+            featureItems.forEach(item => scrollObserver.observe(item));
+            if (featureHeader) scrollObserver.observe(featureHeader);
+        });
+
+        // Tab Switching
+        function switchTab(tab) {
+            // Update tab buttons
+            document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+            document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
+
+            // Hide all forms
+            document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+            document.querySelectorAll('.btn-auth').forEach(b => b.classList.remove('active'));
+
+            // Show selected form
+            if (tab === 'login') {
+                document.getElementById('loginForm').classList.add('active');
+                document.querySelector('.btn-login').classList.add('active');
+            } else {
+                document.getElementById('signupForm').classList.add('active');
+                document.querySelector('.btn-signup').classList.add('active');
+            }
+        }
+
+        // Handle Login Form
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const role = document.getElementById('loginRole').value;
+
+            // Clear errors
+            document.querySelectorAll('.error-msg').forEach(el => el.classList.remove('show'));
+
+            // Validation
+            let isValid = true;
+            if (!email || !email.includes('@')) {
+                document.getElementById('emailError').classList.add('show');
+                isValid = false;
+            }
+            if (!password) {
+                document.getElementById('passwordError').classList.add('show');
+                isValid = false;
+            }
+            if (!role) {
+                document.getElementById('roleError').classList.add('show');
+                isValid = false;
+            }
+
+            if (isValid) {
+                if (authManager.login(email, password, role)) {
+                    document.getElementById('loginSuccess').classList.add('show');
+                    setTimeout(() => {
+                        window.location.href = role + '.html';
+                    }, 1000);
+                } else {
+                    alert('Invalid credentials. Please check your email, password, and role.');
+                }
+            }
+        });
+
+        // Handle Signup Form
+        document.getElementById('signupForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const role = document.querySelector('input[name="role"]:checked')?.value;
+
+            // Clear errors
+            document.querySelectorAll('.error-msg').forEach(el => el.classList.remove('show'));
+
+            // Validation
+            let isValid = true;
+            if (!name) {
+                document.getElementById('nameError').classList.add('show');
+                isValid = false;
+            }
+            if (!email || !email.includes('@')) {
+                document.getElementById('signupEmailError').classList.add('show');
+                isValid = false;
+            }
+            if (!password || password.length < 6) {
+                document.getElementById('signupPasswordError').classList.add('show');
+                isValid = false;
+            }
+            if (!role) {
+                document.getElementById('signupRoleError').classList.add('show');
+                isValid = false;
+            }
+
+            if (isValid) {
+                // Check if email already exists
+                if (authManager.users.some(u => u.email === email)) {
+                    document.getElementById('signupEmailError').innerHTML = 'Email already registered';
+                    document.getElementById('signupEmailError').classList.add('show');
+                    return;
+                }
+
+                // Add new user
+                const newUser = {
+                    name,
+                    email,
+                    password,
+                    role
+                };
+                authManager.addUser(newUser);
+
+                // Show success and auto-login
+                document.getElementById('signupSuccess').classList.add('show');
+                setTimeout(() => {
+                    authManager.login(email, password, role);
+                    window.location.href = role + '.html';
+                }, 1500);
+            }
+        });
+    </script>
+</body>
+</html>

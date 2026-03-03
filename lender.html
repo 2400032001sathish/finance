@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lender Dashboard - LoanVault</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <i class="fas fa-vault"></i>
+            <span>LoanVault Lender</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-page="dashboard">
+                <i class="fas fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-page="create-loan">
+                <i class="fas fa-plus-circle"></i>
+                <span>Create Loan Offer</span>
+            </a>
+            <a href="#" class="nav-item" data-page="my-loans">
+                <i class="fas fa-file-contract"></i>
+                <span>My Loans</span>
+            </a>
+            <a href="#" class="nav-item" data-page="applications">
+                <i class="fas fa-inbox"></i>
+                <span>Applications</span>
+            </a>
+            <a href="#" class="nav-item" data-page="payments">
+                <i class="fas fa-money-bill-wave"></i>
+                <span>Payment Tracking</span>
+            </a>
+            <a href="#" class="nav-item" data-page="borrowers">
+                <i class="fas fa-users"></i>
+                <span>My Borrowers</span>
+            </a>
+            <a href="#" class="nav-item" data-page="analytics">
+                <i class="fas fa-chart-bar"></i>
+                <span>Analytics</span>
+            </a>
+            <a href="#" class="nav-item" data-page="settings">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <button id="logoutBtn" class="btn btn-logout">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-left">
+                <h2 id="pageTitle">Dashboard</h2>
+            </div>
+            <div class="header-right">
+                <div class="user-info">
+                    <span id="userName">Lender</span>
+                    <img src="https://via.placeholder.com/40" alt="User">
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Content -->
+        <div class="content-area">
+
+            <!-- Dashboard Page -->
+            <div class="page-content" id="dashboardPage" style="display: block;">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-file-contract"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h4>Active Loans</h4>
+                            <p id="activeLoans">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h4>Total Lent</h4>
+                            <p id="totalLent">$0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-coins"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h4>Interest Earned</h4>
+                            <p id="interestEarned">$0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h4>Active Borrowers</h4>
+                            <p id="activeBorrowers">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-container">
+                    <div class="chart-card">
+                        <h3>Portfolio Overview</h3>
+                        <div id="portfolioChart" style="height: 300px;">
+                            <canvas id="portfolioChartCanvas"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Monthly Interest Income</h3>
+                        <div id="incomeChart" style="height: 300px;">
+                            <canvas id="incomeChartCanvas"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-activity">
+                    <h3>Recent Loan Activity</h3>
+                    <table class="activity-table">
+                        <thead>
+                            <tr>
+                                <th>Borrower</th>
+                                <th>Loan ID</th>
+                                <th>Amount</th>
+                                <th>Action</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="activityTableBody">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Create Loan Offer Page -->
+            <div class="page-content" id="createLoanPage" style="display: none;">
+                <div class="page-header">
+                    <h3>Create Loan Offer</h3>
+                </div>
+
+                <form id="createLoanForm" class="loan-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Loan Title</label>
+                            <input type="text" name="title" required placeholder="e.g., Personal Loan, Home Loan">
+                        </div>
+                        <div class="form-group">
+                            <label>Loan Amount ($)</label>
+                            <input type="number" name="amount" required min="100" step="10">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Loan Duration (months)</label>
+                            <input type="number" name="duration" required min="1" max="360" step="1">
+                        </div>
+                        <div class="form-group">
+                            <label>Annual Interest Rate (%)</label>
+                            <input type="number" name="interestRate" required min="0" max="50" step="0.1">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Minimum Credit Score Required</label>
+                            <input type="number" name="minCreditScore" value="600" min="300" max="850" step="10">
+                        </div>
+                        <div class="form-group">
+                            <label>Maximum Loan Amount Per Borrower ($)</label>
+                            <input type="number" name="maxPerBorrower" required min="100" step="10">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Loan Description</label>
+                        <textarea name="description" rows="6" placeholder="Describe the loan terms and conditions"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" name="autoApprove">
+                            Auto-approve loans meeting criteria
+                        </label>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Create Loan Offer</button>
+                        <button type="reset" class="btn btn-secondary">Clear</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- My Loans Page -->
+            <div class="page-content" id="myLoansPage" style="display: none;">
+                <div class="page-header">
+                    <h3>My Loan Offers</h3>
+                </div>
+
+                <div class="filter-section">
+                    <select id="loanStatusFilter">
+                        <option value="">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="closed">Closed</option>
+                        <option value="draft">Draft</option>
+                    </select>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Loan Title</th>
+                            <th>Amount</th>
+                            <th>Interest Rate</th>
+                            <th>Duration</th>
+                            <th>Status</th>
+                            <th>Borrowers</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="myLoansTableBody">
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Applications Page -->
+            <div class="page-content" id="applicationsPage" style="display: none;">
+                <div class="page-header">
+                    <h3>Loan Applications</h3>
+                </div>
+
+                <div class="filter-section">
+                    <select id="appStatusFilter">
+                        <option value="">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="approved">Approved</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Borrower</th>
+                            <th>Loan Title</th>
+                            <th>Amount Requested</th>
+                            <th>Credit Score</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="applicationsTableBody">
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Payment Tracking Page -->
+            <div class="page-content" id="paymentsPage" style="display: none;">
+                <div class="page-header">
+                    <h3>Payment Tracking</h3>
+                </div>
+
+                <div class="filter-section">
+                    <input type="text" id="paymentSearch" placeholder="Search by borrower...">
+                    <select id="paymentStatusFilter">
+                        <option value="">All Status</option>
+                        <option value="paid">Paid</option>
+                        <option value="pending">Pending</option>
+                        <option value="overdue">Overdue</option>
+                    </select>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Borrower</th>
+                            <th>Loan ID</th>
+                            <th>Payment Due</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Days Overdue</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="paymentsTableBody">
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- My Borrowers Page -->
+            <div class="page-content" id="borrowersPage" style="display: none;">
+                <div class="page-header">
+                    <h3>My Borrowers</h3>
+                </div>
+
+                <div class="filter-section">
+                    <input type="text" id="borrowerSearch" placeholder="Search borrower...">
+                </div>
+
+                <div class="borrowers-grid">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Analytics Page -->
+            <div class="page-content" id="analyticsPage" style="display: none;">
+                <div class="page-header">
+                    <h3>Analytics & Reports</h3>
+                </div>
+
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h4>Portfolio Performance</h4>
+                        <div class="metric">
+                            <span>Total Portfolio Value:</span>
+                            <strong id="portfolioValue">$0</strong>
+                        </div>
+                        <div class="metric">
+                            <span>Default Rate:</span>
+                            <strong id="defaultRate">0%</strong>
+                        </div>
+                        <div class="metric">
+                            <span>Avg Return on Investment:</span>
+                            <strong id="avgROI">0%</strong>
+                        </div>
+                    </div>
+
+                    <div class="analytics-card">
+                        <h4>Borrower Insights</h4>
+                        <div class="metric">
+                            <span>Avg Borrower Credit:</span>
+                            <strong id="avgCredit">0</strong>
+                        </div>
+                        <div class="metric">
+                            <span>Repeat Borrowers:</span>
+                            <strong id="repeatBorrowers">0</strong>
+                        </div>
+                        <div class="metric">
+                            <span>New Borrowers:</span>
+                            <strong id="newBorrowers">0</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Page -->
+            <div class="page-content" id="settingsPage" style="display: none;">
+                <div class="settings-container">
+                    <h3>Account Settings</h3>
+                    
+                    <div class="settings-section">
+                        <h4>Account Information</h4>
+                        <div class="setting-item">
+                            <label>Company Name</label>
+                            <input type="text" value="">
+                        </div>
+                        <div class="setting-item">
+                            <label>Email</label>
+                            <input type="email" value="">
+                        </div>
+                        <div class="setting-item">
+                            <label>Phone</label>
+                            <input type="tel" value="">
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h4>Notification Preferences</h4>
+                        <div class="toggle-item">
+                            <label>Email on New Applications</label>
+                            <input type="checkbox" checked>
+                        </div>
+                        <div class="toggle-item">
+                            <label>Email Payment Reminders</label>
+                            <input type="checkbox" checked>
+                        </div>
+                        <div class="toggle-item">
+                            <label>Monthly Performance Report</label>
+                            <input type="checkbox" checked>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary">Save Changes</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Modal for Loan Details -->
+    <div id="loanModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Loan Details</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div id="loanDetailsContent">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/database.js"></script>
+    <script src="js/lender.js"></script>
+</body>
+</html>

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - LoanVault</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <i class="fas fa-vault"></i>
+            <span>LoanVault Admin</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-page="dashboard">
+                <i class="fas fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-page="users">
+                <i class="fas fa-users"></i>
+                <span>Manage Users</span>
+            </a>
+            <a href="#" class="nav-item" data-page="loans">
+                <i class="fas fa-file-contract"></i>
+                <span>All Loans</span>
+            </a>
+            <a href="#" class="nav-item" data-page="transactions">
+                <i class="fas fa-exchange-alt"></i>
+                <span>Transactions</span>
+            </a>
+            <a href="#" class="nav-item" data-page="security">
+                <i class="fas fa-lock"></i>
+                <span>Security</span>
+            </a>
+            <a href="#" class="nav-item" data-page="reports">
+                <i class="fas fa-file-pdf"></i>
+                <span>Reports</span>
+            </a>
+            <a href="#" class="nav-item" data-page="settings">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <button id="logoutBtn" class="btn btn-logout">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-left">
+                <h2 id="pageTitle">Dashboard</h2>
+            </div>
+            <div class="header-right">
+                <div class="user-info">
+                    <span id="userName">Admin User</span>
+                    <img src="https://via.placeholder.com/40" alt="User">
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Content -->
+        <div class="content-area">
+
+            <!-- Dashboard Page -->
+            <div class="page-content" id="dashboardPage" style="display: block;">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon total-users">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h4>Total Users</h4>
+                            <p id="totalUsers">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon total-loans">
+                            <i class="fas fa-file-contract"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h4>Total Loans</h4>
+                            <p id="totalLoans">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon total-amount">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h4>Total Outstanding</h4>
+                            <p id="totalOutstanding">$0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon platform-revenue">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h4>Platform Revenue</h4>
+                            <p id="platformRevenue">$0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-container">
+                    <div class="chart-card">
+                        <h3>Loan Status Distribution</h3>
+                        <div id="loanStatusChart" style="height: 300px;">
+                            <canvas id="statusChartCanvas"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Monthly Loan Applications</h3>
+                        <div id="applicationChart" style="height: 300px;">
+                            <canvas id="appChartCanvas"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-activity">
+                    <h3>Recent Activity</h3>
+                    <table class="activity-table">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>User</th>
+                                <th>Action</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="activityTableBody">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Manage Users Page -->
+            <div class="page-content" id="usersPage" style="display: none;">
+                <div class="page-header">
+                    <h3>Manage Users</h3>
+                    <button class="btn btn-primary" id="addUserBtn">
+                        <i class="fas fa-plus"></i> Add User
+                    </button>
+                </div>
+
+                <div class="filter-section">
+                    <input type="text" id="userSearch" placeholder="Search by name or email...">
+                    <select id="roleFilter">
+                        <option value="">All Roles</option>
+                        <option value="lender">Lender</option>
+                        <option value="borrower">Borrower</option>
+                        <option value="analyst">Financial Analyst</option>
+                    </select>
+                    <select id="statusFilter">
+                        <option value="">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                        <option value="suspended">Suspended</option>
+                    </select>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Join Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody">
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- All Loans Page -->
+            <div class="page-content" id="loansPage" style="display: none;">
+                <div class="page-header">
+                    <h3>All Loans</h3>
+                </div>
+
+                <div class="filter-section">
+                    <input type="text" id="loanSearch" placeholder="Search by loan ID or borrower...">
+                    <select id="loanStatusFilter">
+                        <option value="">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="approved">Approved</option>
+                        <option value="active">Active</option>
+                        <option value="completed">Completed</option>
+                        <option value="defaulted">Defaulted</option>
+                    </select>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Loan ID</th>
+                            <th>Borrower</th>
+                            <th>Lender</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Progress</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="loansTableBody">
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Transactions Page -->
+            <div class="page-content" id="transactionsPage" style="display: none;">
+                <div class="page-header">
+                    <h3>Transaction Records</h3>
+                </div>
+
+                <div class="filter-section">
+                    <input type="text" id="transSearch" placeholder="Search transaction...">
+                    <select id="transTypeFilter">
+                        <option value="">All Types</option>
+                        <option value="deposit">Deposit</option>
+                        <option value="payment">Payment</option>
+                        <option value="interest">Interest</option>
+                        <option value="fee">Fee</option>
+                    </select>
+                    <select id="transStatusFilter">
+                        <option value="">All Status</option>
+                        <option value="completed">Completed</option>
+                        <option value="pending">Pending</option>
+                        <option value="failed">Failed</option>
+                    </select>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Trans. ID</th>
+                            <th>User</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transTableBody">
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Security Page -->
+            <div class="page-content" id="securityPage" style="display: none;">
+                <div class="security-container">
+                    <h3>Platform Security Dashboard</h3>
+                    
+                    <div class="security-grid">
+                        <div class="security-card">
+                            <h4>System Status</h4>
+                            <div class="status-item">
+                                <span>API Availability</span>
+                                <span class="badge badge-success">Operational</span>
+                            </div>
+                            <div class="status-item">
+                                <span>Database Status</span>
+                                <span class="badge badge-success">Operational</span>
+                            </div>
+                            <div class="status-item">
+                                <span>SSL Certificate</span>
+                                <span class="badge badge-success">Valid</span>
+                            </div>
+                        </div>
+
+                        <div class="security-card">
+                            <h4>Recent Security Events</h4>
+                            <div class="event-list">
+                                <div class="event-item">
+                                    <span>Failed Login Attempts: <strong>3</strong></span>
+                                </div>
+                                <div class="event-item">
+                                    <span>Unauthorized Access: <strong>0</strong></span>
+                                </div>
+                                <div class="event-item">
+                                    <span>Data Access Logs: <strong>245</strong></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="security-card">
+                            <h4>Backup Information</h4>
+                            <div class="backup-info">
+                                <p><strong>Last Backup:</strong> Today at 02:00 AM</p>
+                                <p><strong>Backup Status:</strong> <span class="badge badge-success">Successful</span></p>
+                                <button class="btn btn-small btn-secondary">Run Backup Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Page -->
+            <div class="page-content" id="reportsPage" style="display: none;">
+                <div class="reports-container">
+                    <h3>System Reports</h3>
+                    
+                    <div class="report-filters">
+                        <input type="date" id="reportStartDate">
+                        <input type="date" id="reportEndDate">
+                        <button class="btn btn-primary" id="generateReportBtn">Generate Report</button>
+                    </div>
+
+                    <div class="reports-grid">
+                        <div class="report-card">
+                            <h4>Financial Summary</h4>
+                            <div class="report-data">
+                                <p>Total Revenue: <strong id="reportRevenue">$0</strong></p>
+                                <p>Total Loans Issued: <strong id="reportLoans">0</strong></p>
+                                <p>Avg Interest Rate: <strong>8.5%</strong></p>
+                            </div>
+                            <button class="btn btn-small btn-secondary">Download PDF</button>
+                        </div>
+
+                        <div class="report-card">
+                            <h4>User Analytics</h4>
+                            <div class="report-data">
+                                <p>Active Users: <strong id="reportActiveUsers">0</strong></p>
+                                <p>New Users: <strong id="reportNewUsers">0</strong></p>
+                                <p>Retention Rate: <strong>85.3%</strong></p>
+                            </div>
+                            <button class="btn btn-small btn-secondary">Download PDF</button>
+                        </div>
+
+                        <div class="report-card">
+                            <h4>Risk Assessment</h4>
+                            <div class="report-data">
+                                <p>Default Rate: <strong>2.1%</strong></p>
+                                <p>High-Risk Loans: <strong id="reportHighRiskLoans">0</strong></p>
+                                <p>Average Credit Score: <strong>680</strong></p>
+                            </div>
+                            <button class="btn btn-small btn-secondary">Download PDF</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Page -->
+            <div class="page-content" id="settingsPage" style="display: none;">
+                <div class="settings-container">
+                    <h3>System Settings</h3>
+                    
+                    <div class="settings-section">
+                        <h4>Platform Configuration</h4>
+                        <div class="setting-item">
+                            <label>Platform Commission Rate (%)</label>
+                            <input type="number" value="2.5" min="0" max="10" step="0.1">
+                        </div>
+                        <div class="setting-item">
+                            <label>Min Loan Amount ($)</label>
+                            <input type="number" value="100" min="0" step="10">
+                        </div>
+                        <div class="setting-item">
+                            <label>Max Loan Amount ($)</label>
+                            <input type="number" value="1000000" min="0" step="100">
+                        </div>
+                        <div class="setting-item">
+                            <label>Min Interest Rate (Annual %)</label>
+                            <input type="number" value="2" min="0" max="20" step="0.1">
+                        </div>
+                        <div class="setting-item">
+                            <label>Max Interest Rate (Annual %)</label>
+                            <input type="number" value="30" min="0" max="50" step="0.1">
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h4>System Notifications</h4>
+                        <div class="toggle-item">
+                            <label>Email Notifications</label>
+                            <input type="checkbox" checked>
+                        </div>
+                        <div class="toggle-item">
+                            <label>SMS Alerts</label>
+                            <input type="checkbox" checked>
+                        </div>
+                        <div class="toggle-item">
+                            <label>Daily Reports</label>
+                            <input type="checkbox">
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary">Save Settings</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Modal for User Management -->
+    <div id="userModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>User Details</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <form id="userForm">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Role</label>
+                    <select name="role" required>
+                        <option value="lender">Lender</option>
+                        <option value="borrower">Borrower</option>
+                        <option value="analyst">Financial Analyst</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select name="status" required>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                        <option value="suspended">Suspended</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <button type="button" class="btn btn-secondary close-modal">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/database.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
